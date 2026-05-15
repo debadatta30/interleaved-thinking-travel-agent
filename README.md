@@ -59,12 +59,14 @@ BedrockModel(
 
 ## What to Look For
 
+Both runs handle the surprises correctly. The real difference is whether you can see the reasoning.
+
 | Scenario | Without interleaved thinking | With interleaved thinking |
 |---|---|---|
-| Weather returns heavy rain | May still suggest outdoor activities | Thinking block adapts plan before the next tool call |
-| Hotel over budget | May leave accommodation unresolved | Thinking block evaluates alternatives before deciding |
-| Tool call sequencing | Fixed order | Adapts based on what each result reveals |
-| Final itinerary | May be inconsistent | Coherent — all surprises resolved |
+| Weather returns heavy rain | Correctly switches to indoor attractions — but no explanation shown | Reasoning block visible: "rain detected → switch to indoor attractions" before calling `get_top_attractions` |
+| Hotel over budget | Correctly offers tiered alternatives — but the decision logic is hidden | Reasoning block visible: "$95 rejected → present hostels and near-budget hotels as alternatives" |
+| Tool call sequencing | Weather checked first, attractions called last — but you can't see why | Reasoning explains why attractions wait for weather, and why hotel and restaurants run in parallel |
+| Final itinerary | Coherent — surprises resolved | Coherent — surprises resolved, every decision explained inline |
 
 ## When to Use It
 
